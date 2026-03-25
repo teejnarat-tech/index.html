@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate 5K · Training Hub · May 27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#18181B;--ink2:#3F3F46;--ink3:#71717A;--bg:#F4F4F5;--white:#FFFFFF;--rule:#E4E4E7;--blue:#2563EB;--blue-bg:#EFF6FF;--blue-mid:#BFDBFE;--green:#16A34A;--green-bg:#F0FDF4;--green-mid:#BBF7D0;--amber:#D97706;--amber-bg:#FFFBEB;--red:#DC2626;--red-bg:#FEF2F2;--r:10px;--rs:6px;--sans:'DM Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;min-height:100vh}
+
+.hdr{background:var(--white);border-bottom:1px solid var(--rule);padding:0 1.25rem;position:sticky;top:0;z-index:20}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:52px;gap:1rem;max-width:960px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px}
+.lm{width:30px;height:30px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.lm svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lt{font-size:14px;font-weight:600;color:var(--ink)}
+.lt b{color:var(--blue)}
+.hdr-date{font-size:12px;color:var(--ink3)}
+.hdr-date strong{color:var(--ink);font-weight:600}
+
+.nav{background:var(--white);border-bottom:1px solid var(--rule);padding:0 1.25rem}
+.nav-in{display:flex;max-width:960px;margin:0 auto}
+.nav-tab{font-size:13px;font-weight:500;color:var(--ink3);padding:10px 16px;border-bottom:2px solid transparent;cursor:pointer;transition:all .15s;white-space:nowrap}
+.nav-tab:hover{color:var(--ink)}
+.nav-tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+
+.page{display:none}
+.page.on{display:block}
+.wrap{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem}
+
+.hero-strip{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+.hero-copy{flex:1;min-width:200px}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.4rem}
+.hero-title{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:300;line-height:1.2;font-style:italic;color:var(--ink)}
+.hero-title em{color:var(--blue)}
+.hero-sub{font-size:13px;color:var(--ink2);line-height:1.6;margin-top:.35rem}
+
+.cd{background:var(--blue);border-radius:var(--rs);padding:1rem 1.25rem;min-width:200px;flex-shrink:0}
+.cd-title{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:.55rem}
+.cd-nums{display:flex;align-items:flex-end}
+.cd-u{flex:1;text-align:center}
+.cd-n{font-size:2rem;font-weight:300;line-height:1;color:#fff;display:block;font-variant-numeric:tabular-nums}
+.cd-l{font-size:8px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.cd-sep{font-size:1.6rem;color:rgba(255,255,255,.3);padding:0 1px;margin-bottom:2px;font-weight:300}
+.cd-foot{margin-top:.7rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.18);font-size:10px;color:rgba(255,255,255,.55)}
+
+.slbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem}
+.card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:1.25rem;margin-bottom:.85rem}
+.chead{font-size:14px;font-weight:600;margin-bottom:1rem;color:var(--ink)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--rule);border-radius:20px;padding:4px 9px 4px 5px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;user-select:none;transition:all .15s}
+.chip:hover{border-color:var(--blue-mid)}
+.chip.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.chip-av{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--green);margin-left:2px}
+.chip-x{background:none;border:none;color:var(--ink3);font-size:13px;cursor:pointer;padding:0 2px;line-height:1}
+.chip-x:hover{color:var(--red)}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;border:1px solid var(--rule);border-radius:var(--rs);padding:8px 12px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--white);outline:none;transition:border-color .15s}
+.addrow input:focus{border-color:var(--blue)}
+.addrow input::placeholder{color:var(--ink3)}
+.btn-sm{border:1px solid var(--blue);background:var(--white);color:var(--blue);font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--rs);cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn-sm:hover{background:var(--blue-bg)}
+
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.fg2{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.fg select,.fg input[type=text]{border:1px solid var(--rule);border-radius:var(--rs);padding:8px 12px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--white);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2371717A'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px}
+.fg select:focus,.fg input:focus{border-color:var(--blue)}
+.fg input::placeholder{color:var(--ink3)}
+.btn-gen{width:100%;margin-top:10px;background:var(--blue);color:#fff;border:none;font-family:var(--sans);font-size:14px;font-weight:600;padding:11px;border-radius:var(--rs);cursor:pointer;transition:background .15s}
+.btn-gen:hover{background:#1D4ED8}
+.btn-gen:disabled{background:var(--blue-mid);cursor:not-allowed}
+
+.loading{display:none;align-items:center;gap:10px;padding:11px 14px;background:var(--white);border:1px solid var(--rule);border-radius:var(--r);margin-bottom:.85rem;font-size:13px;color:var(--ink2)}
+.loading.show{display:flex}
+.spin{width:16px;height:16px;border:2px solid var(--rule);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ptab{background:var(--white);border:1px solid var(--rule);color:var(--ink3);font-family:var(--sans);font-size:12px;font-weight:500;padding:5px 13px;border-radius:20px;cursor:pointer;transition:all .15s}
+.ptab:hover{border-color:var(--blue-mid);color:var(--ink)}
+.ptab.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.75rem}
+.pname{font-size:1.1rem;font-weight:600;color:var(--ink)}
+.pmeta{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:500;padding:3px 9px;border-radius:10px}
+.pb{background:var(--blue-bg);color:var(--blue)}
+.pg{background:var(--green-bg);color:var(--green)}
+
+.pace-box{background:var(--blue-bg);border-radius:var(--rs);padding:9px 12px;margin-bottom:.85rem;font-size:12px;line-height:1.75;color:var(--ink2)}
+.pace-box strong{color:var(--ink)}
+
+.weeks{display:flex;flex-direction:column;gap:6px}
+.week{background:var(--bg);border-radius:var(--rs);overflow:hidden;border:1px solid var(--rule)}
+.week.wk-current{border-color:var(--green-mid);background:var(--green-bg)}
+.week-hd{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;background:var(--white);transition:background .15s}
+.week.wk-current .week-hd{background:var(--green-bg)}
+.week-hd:hover{background:var(--bg)}
+.week-hd-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.week-num{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.week.wk-current .week-num{color:var(--green)}
+.week-theme{font-size:13px;font-weight:600;color:var(--ink)}
+.week-dates{font-size:10px;color:var(--ink3)}
+.wk-badge{font-size:9px;background:var(--green);color:#fff;border-radius:4px;padding:1px 6px;font-weight:600}
+.wtog{font-size:15px;color:var(--ink3);line-height:1;transition:transform .2s;flex-shrink:0}
+.wtog.open{transform:rotate(45deg)}
+.week-body{display:none;padding:0 12px 10px;background:var(--white)}
+.week-body.open{display:block}
+.day-row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);align-items:flex-start;font-size:13px}
+.day-row:last-child{border-bottom:none}
+.day-row.today-row{background:var(--blue-bg);margin:0 -12px;padding:6px 12px;border-radius:4px}
+.day-left{display:flex;flex-direction:column;min-width:42px;flex-shrink:0}
+.day-name{font-weight:600;color:var(--ink3);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.day-date-lbl{font-size:9px;color:var(--ink3);opacity:.7;margin-top:1px}
+.day-run{color:var(--ink);line-height:1.45}
+.day-rest{color:var(--ink3);line-height:1.45}
+.day-key{color:var(--blue);font-weight:500;line-height:1.45}
+.today-badge{font-size:9px;background:var(--blue);color:#fff;border-radius:3px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+
+.div{height:1px;background:var(--rule);margin:1.25rem 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:1rem}
+.tip{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px}
+.tip-n{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.tip-d{font-size:11px;color:var(--ink3);line-height:1.5}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-bottom:1rem}
+.pc{background:var(--white);border:1px solid var(--rule);border-radius:var(--rs);padding:9px 12px}
+.pc-t{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.pc-v{font-size:11px;color:var(--ink3)}
+
+/* TRACKER */
+.tr-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:.85rem}
+.tr-name{font-size:1.1rem;font-weight:600;color:var(--ink)}
+.tr-sub{font-size:11px;color:var(--ink3);margin-top:2px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:.85rem}
+@media(max-width:420px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--white);border:1px solid var(--rule);border-radius:var(--rs);padding:10px;text-align:center}
+.stat-n{font-size:1.3rem;font-weight:600;color:var(--ink);line-height:1}
+.stat-l{font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:.85rem}
+.prog-wrap{flex:1;background:var(--rule);border-radius:4px;height:7px;overflow:hidden}
+.prog-bar{height:100%;background:var(--blue);border-radius:4px;transition:width .5s}
+.prog-pct{font-size:12px;font-weight:600;color:var(--blue);min-width:34px;text-align:right}
+
+.sel-info{background:var(--blue-bg);border:1px solid var(--blue-mid);border-radius:var(--rs);padding:10px 12px;margin-bottom:.85rem;display:none}
+.sel-info.show{display:block}
+.sel-day{font-weight:600;color:var(--ink);font-size:13px;margin-bottom:3px}
+.sel-workout{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.act-row{display:flex;gap:6px;flex-wrap:wrap}
+.act-btn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--rs);cursor:pointer;border:1px solid;font-family:var(--sans);transition:all .15s}
+.act-done{background:var(--green-bg);color:var(--green);border-color:var(--green-mid)}
+.act-done:hover{background:var(--green);color:#fff}
+.act-skip{background:var(--red-bg);color:var(--red);border-color:#FECACA}
+.act-skip:hover{background:var(--red);color:#fff}
+.act-undo{background:var(--bg);color:var(--ink3);border-color:var(--rule)}
+.act-undo:hover{background:var(--rule);color:var(--ink)}
+
+.tr-week{margin-bottom:1rem}
+.tw-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:4px}
+.tw-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.tw-title.cur{color:var(--green)}
+.tw-dates{font-size:10px;color:var(--ink3)}
+.day-cards{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+@media(max-width:500px){.day-cards{grid-template-columns:repeat(4,1fr)}}
+.dc{border:1px solid var(--rule);border-radius:var(--rs);padding:6px 3px;text-align:center;cursor:pointer;transition:all .15s;background:var(--white)}
+.dc:hover{border-color:var(--blue-mid)}
+.dc.done{background:var(--green-bg);border-color:var(--green-mid)}
+.dc.skipped{background:var(--red-bg);border-color:#FECACA}
+.dc.rest-day{background:var(--bg);cursor:default;opacity:.65}
+.dc.rest-day:hover{border-color:var(--rule)}
+.dc.today-card{border:2px solid var(--blue)}
+.dc.selected-card{border:2px solid var(--amber);background:var(--amber-bg)}
+.dc-day{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:1px}
+.dc-date{font-size:8px;color:var(--ink3);margin-bottom:3px}
+.dc-icon{font-size:13px;line-height:1;margin-bottom:2px}
+.dc-label{font-size:8px;color:var(--ink3);line-height:1.3}
+.dc.done .dc-day,.dc.done .dc-date,.dc.done .dc-label{color:var(--green)}
+.dc.skipped .dc-day,.dc.skipped .dc-date,.dc.skipped .dc-label{color:var(--red)}
+
+.no-plan{text-align:center;padding:3rem 1rem;color:var(--ink3)}
+.no-plan strong{display:block;font-size:15px;color:var(--ink);margin-bottom:.4rem;font-weight:600}
+
+.hidden{display:none!important}
+@media(max-width:600px){.wrap{padding:1rem}.hero-strip{gap:1rem}.cd{min-width:0}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="logo">
+      <div class="lm"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+      <span class="lt">Corporate <b>5K</b> Training</span>
+    </div>
+    <div class="hdr-date">Race day: <strong>May 27, 2026</strong></div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="nav-tab on" onclick="switchPage('plan',this)">My Plan</div>
+    <div class="nav-tab" onclick="switchPage('tracker',this)">Tracker</div>
+  </div>
+</nav>
+
+<!-- PLAN PAGE -->
+<div class="page on" id="page-plan">
+  <div class="wrap">
+    <div class="hero-strip">
+      <div class="hero-copy">
+        <div class="eyebrow">Team Training Hub · May 27, 2026</div>
+        <div class="hero-title">Your plan to <em>finish strong.</em></div>
+        <div class="hero-sub">Add teammates, pick your goal, and get a week-by-week plan with real dates — including exactly where you are today.</div>
+      </div>
+      <div class="cd">
+        <div class="cd-title">Until race day</div>
+        <div class="cd-nums">
+          <div class="cd-u"><span class="cd-n" id="cd-d">--</span><div class="cd-l">Days</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-u"><span class="cd-n" id="cd-h">--</span><div class="cd-l">Hrs</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-u"><span class="cd-n" id="cd-m">--</span><div class="cd-l">Min</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-u"><span class="cd-n" id="cd-s">--</span><div class="cd-l">Sec</div></div>
+        </div>
+        <div class="cd-foot">Corporate 5K — May 27, 2026</div>
+      </div>
+    </div>
+
+    <div class="slbl">Your team</div>
+    <div class="card">
+      <div class="chead">Add your teammates</div>
+      <div class="chips" id="chips"></div>
+      <div class="addrow">
+        <input type="text" id="name-in" placeholder="Enter a name and press Enter…" maxlength="30"/>
+        <button class="btn-sm" onclick="addRunner()">Add</button>
+      </div>
+    </div>
+
+    <div id="goal-wrap" class="hidden">
+      <div class="slbl">Set your goal</div>
+      <div class="card">
+        <div class="chead" id="goal-head">Your goal</div>
+        <div class="fg2">
+          <div class="fg"><label>Goal finish time</label>
+            <select id="sel-goal">
+              <option value="">Choose a goal…</option>
+              <option value="sub30">Under 30 min</option>
+              <option value="30-33">30–33 min</option>
+              <option value="33-36">33–36 min</option>
+              <option value="36-40">36–40 min</option>
+              <option value="40-45">40–45 min</option>
+              <option value="45plus">45+ min — just finish!</option>
+            </select>
+          </div>
+          <div class="fg"><label>Fitness level</label>
+            <select id="sel-fit">
+              <option value="">Choose level…</option>
+              <option value="beginner">Beginner — rarely exercise</option>
+              <option value="walker">Walker — some light jogging</option>
+              <option value="occasional">Occasional — 1–2×/week</option>
+              <option value="regular">Regular — 3–4×/week</option>
+            </select>
+          </div>
+          <div class="fg"><label>Current 5K time (approx)</label><input type="text" id="inp-cur" placeholder="e.g. 42 min, or first time"/></div>
+          <div class="fg"><label>Injuries or notes</label><input type="text" id="inp-inj" placeholder="e.g. bad knee, or none"/></div>
+        </div>
+        <button class="btn-gen" id="gen-btn" onclick="buildPlan()">Generate my training plan</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading"><div class="spin"></div><span id="load-msg">Building your plan…</span></div>
+
+    <div id="plan-wrap" class="hidden">
+      <div class="slbl">Training plans</div>
+      <div class="ptabs" id="ptabs"></div>
+      <div class="card">
+        <div class="phead"><div class="pname" id="plan-name">Plan</div><div class="pmeta" id="plan-meta"></div></div>
+        <div id="plan-body"></div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="slbl">Pace reference</div>
+    <div class="pgrid">
+      <div class="pc"><div class="pc-t">Under 30 min</div><div class="pc-v">~6:00/km · 9:39/mi</div></div>
+      <div class="pc"><div class="pc-t">30–33 min</div><div class="pc-v">6:00–6:36/km · 9:39–10:37/mi</div></div>
+      <div class="pc"><div class="pc-t">33–36 min</div><div class="pc-v">6:36–7:12/km · 10:37–11:35/mi</div></div>
+      <div class="pc"><div class="pc-t">36–40 min</div><div class="pc-v">7:12–8:00/km · 11:35–12:52/mi</div></div>
+      <div class="pc"><div class="pc-t">40–45 min</div><div class="pc-v">8:00–9:00/km · run/walk</div></div>
+      <div class="pc"><div class="pc-t">45+ min</div><div class="pc-v">9:00+/km · finish strong</div></div>
+    </div>
+    <div class="div"></div>
+    <div class="slbl">Tips for new and returning runners</div>
+    <div class="tgrid">
+      <div class="tip"><div class="tip-n">Walk/run is valid</div><div class="tip-d">Intervals of running and walking are a proven method — smart pacing, not giving up.</div></div>
+      <div class="tip"><div class="tip-n">The talk test</div><div class="tip-d">If you can hold a short conversation while running, your easy-day pace is right.</div></div>
+      <div class="tip"><div class="tip-n">3 runs per week</div><div class="tip-d">Consistency beats intensity. Three moderate runs a week will get you to the finish.</div></div>
+      <div class="tip"><div class="tip-n">Break in your shoes now</div><div class="tip-d">Train in whatever you'll wear May 27. Never debut new footwear on race day.</div></div>
+      <div class="tip"><div class="tip-n">Rest days are training</div><div class="tip-d">Fitness is built during recovery. Rest days are part of the plan, not a break from it.</div></div>
+      <div class="tip"><div class="tip-n">Train with a teammate</div><div class="tip-d">People who train with a partner are significantly more consistent. Find your buddy.</div></div>
+    </div>
+    <div style="height:2rem"></div>
+  </div>
+</div>
+
+<!-- TRACKER PAGE -->
+<div class="page" id="page-tracker">
+  <div class="wrap">
+    <div id="tracker-no-plan" class="no-plan">
+      <strong>No plan yet</strong>
+      Head to My Plan, add your name and generate a plan — then come back here to track your workouts.
+    </div>
+    <div id="tracker-content" class="hidden">
+      <div class="tr-top">
+        <div><div class="tr-name" id="tr-name">Tracker</div><div class="tr-sub" id="tr-sub"></div></div>
+        <div class="ptabs" id="tr-tabs" style="margin-bottom:0"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n" id="st-done">0</div><div class="stat-l">Completed</div></div>
+        <div class="stat"><div class="stat-n" id="st-streak">0</div><div class="stat-l">Streak</div></div>
+        <div class="stat"><div class="stat-n" id="st-total">0</div><div class="stat-l">Total runs</div></div>
+        <div class="stat"><div class="stat-n" id="st-pct">0%</div><div class="stat-l">Complete</div></div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+        <div class="prog-pct" id="prog-pct">0%</div>
+      </div>
+      <div class="sel-info" id="sel-info">
+        <div class="sel-day" id="sel-day"></div>
+        <div class="sel-workout" id="sel-wk"></div>
+        <div class="act-row">
+          <button class="act-btn act-done" onclick="markDay('done')">✓ Mark complete</button>
+          <button class="act-btn act-skip" onclick="markDay('skip')">✕ Skip</button>
+          <button class="act-btn act-undo" onclick="markDay('undo')">↩ Undo</button>
+        </div>
+      </div>
+      <div id="tracker-weeks"></div>
+    </div>
+    <div style="height:2rem"></div>
+  </div>
+</div>
+
+<script>
+const RACE=new Date('2026-05-27T08:00:00');
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const DS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const GL={sub30:'Under 30 min','30-33':'30–33 min','33-36':'33–36 min','36-40':'36–40 min','40-45':'40–45 min','45plus':'45+ min'};
+const runners=[];
+let activeIdx=null,trackerIdx=null,selectedCell=null;
+
+function pad(n){return String(Math.floor(Math.max(0,n))).padStart(2,'0')}
+function tick(){const d=RACE-new Date();document.getElementById('cd-d').textContent=pad(d/86400000);document.getElementById('cd-h').textContent=pad((d%86400000)/3600000);document.getElementById('cd-m').textContent=pad((d%3600000)/60000);document.getElementById('cd-s').textContent=pad((d%60000)/1000);}
+tick();setInterval(tick,1000);
+function fmt(d){return d.getDate()+' '+MO[d.getMonth()]}
+function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
+function initials(n){return n.trim().split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+
+function switchPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');el.classList.add('on');
+  if(id==='tracker')renderTracker();
+}
+
+const PLANS={
+'sub30-beginner':{pg:'Easy: 7:30–8:00/km\nComfortable: 6:30–7:00/km\nRace target: 5:50–6:00/km',weeks:[{t:'Base Building',d:['20 min easy walk/jog','Rest','20 min easy jog','Rest','20 min easy jog','25 min easy + 4×30-sec pickups','Rest']},{t:'Building Time',d:['25 min easy','Rest','25 min easy + strides','Rest','20 min easy','30 min easy run','Rest']},{t:'Intro Tempo',d:['25 min easy','Rest','20 min: 5 easy / 10 tempo / 5 easy','Rest','20 min easy','30 min easy','Rest']},{t:'Race Pace',d:['25 min easy','Rest','25 min: 3×3 min at race pace','Rest','20 min easy','35 min easy long run','Rest']},{t:'Strength',d:['25 min easy','Rest','30 min tempo run','Rest','20 min easy','35 min easy','Rest']},{t:'Race Simulation',d:['20 min easy','Rest','5K time trial','Rest','20 min easy','30 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min: 2×5 min at race pace','Rest','15 min easy','20 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min easy + strides','Rest','Rest','10 min very easy','Race Day — May 27!']}]},
+'sub30-occasional':{pg:'Easy: 7:00–7:30/km\nComfortable: 6:00–6:30/km\nRace target: 5:45–6:00/km',weeks:[{t:'Establishing Rhythm',d:['25 min easy','Rest','25 min easy + strides','Rest','25 min easy','30 min easy','Rest']},{t:'Building Volume',d:['25 min easy','Rest','30 min with 10 min comfortable','Rest','25 min easy','35 min easy','Rest']},{t:'Tempo Work',d:['25 min easy','Rest','30 min: 5/15/10 easy-tempo-easy','Rest','20 min easy','35 min easy','Rest']},{t:'Race Pace',d:['25 min easy','Rest','3×5 min at race pace','Rest','20 min easy','35 min long run','Rest']},{t:'Peak',d:['25 min easy','Rest','35 min tempo','Rest','20 min easy','40 min easy','Rest']},{t:'Sharpen',d:['20 min easy','Rest','5K time trial','Rest','20 min easy','25 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','3×3 min race pace','Rest','15 min easy','20 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+'sub30-regular':{pg:'Easy: 6:30–7:00/km\nComfortable: 5:50–6:20/km\nRace target: 5:45–5:55/km',weeks:[{t:'Sharpening Base',d:['30 min easy','Rest','4×5 min tempo','30 min easy','Rest','40 min easy','Rest']},{t:'Tempo Focus',d:['30 min easy','Rest','35 min tempo','25 min easy','Rest','40 min easy','Rest']},{t:'Intervals',d:['25 min easy','Rest','6×800m at race pace','25 min easy','Rest','45 min easy','Rest']},{t:'Race Pace',d:['25 min easy','Rest','2×10 min at race pace','25 min easy','Rest','40 min easy','Rest']},{t:'Peak',d:['25 min easy','Rest','5K time trial','25 min easy','Rest','35 min easy','Rest']},{t:'Maintain',d:['25 min easy','Rest','4×3 min race pace','20 min easy','Rest','30 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','3×2 min race pace','15 min easy','Rest','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+'30-33-beginner':{pg:'Easy: 8:00–9:00/km\nComfortable: 7:00–7:30/km\nRace target: 6:00–6:36/km',weeks:[{t:'Getting Started',d:['15 min walk/jog','Rest','20 min easy (walk ok)','Rest','15 min easy walk','20 min easy jog','Rest']},{t:'Building Consistency',d:['20 min easy','Rest','20 min easy + pickups','Rest','20 min easy','25 min easy','Rest']},{t:'Adding Time',d:['25 min easy','Rest','25 min easy','Rest','20 min easy','30 min easy','Rest']},{t:'Introducing Effort',d:['25 min easy','Rest','3 min easy / 2 min brisk ×4','Rest','20 min easy','30 min easy','Rest']},{t:'Stamina',d:['25 min easy','Rest','30 min brisk jog','Rest','20 min easy','35 min easy','Rest']},{t:'Race Pace',d:['20 min easy','Rest','3×5 min at goal pace','Rest','20 min easy','30 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min with goal-pace bursts','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min walk','Rest','10 min easy','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'30-33-walker':{pg:'Easy: 8:00–8:30/km\nComfortable: 7:00–7:30/km\nRace target: 6:00–6:36/km',weeks:[{t:'Building a Base',d:['20 min: run 2/walk 1 ×6','Rest','20 min easy jog','Rest','20 min easy','25 min easy','Rest']},{t:'Extending Runs',d:['25 min easy jog','Rest','run 3/walk 1 ×5','Rest','20 min easy','30 min easy','Rest']},{t:'Fewer Walk Breaks',d:['25 min easy','Rest','run 5/walk 1 ×4','Rest','20 min easy','30 min easy','Rest']},{t:'Continuous Running',d:['25 min steady jog','Rest','30 min continuous','Rest','20 min easy','35 min easy','Rest']},{t:'Adding Effort',d:['25 min easy','Rest','3×5 min comfortable pace','Rest','20 min easy','35 min long run','Rest']},{t:'Race Pace',d:['25 min easy','Rest','3×5 min at goal pace','Rest','20 min easy','30 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','2×3 min race pace','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+'30-33-occasional':{pg:'Easy: 7:30–8:00/km\nComfortable: 6:30–7:00/km\nRace target: 6:00–6:36/km',weeks:[{t:'Base',d:['25 min easy','Rest','25 min + strides','Rest','20 min easy','30 min easy','Rest']},{t:'Volume',d:['25 min easy','Rest','30 min easy','Rest','25 min easy','35 min easy','Rest']},{t:'Tempo',d:['25 min easy','Rest','5/15/10 easy-tempo-easy','Rest','20 min easy','35 min easy','Rest']},{t:'Race Pace',d:['25 min easy','Rest','3×5 min at race pace','Rest','20 min easy','35 min long run','Rest']},{t:'Peak',d:['25 min easy','Rest','35 min strong effort','Rest','20 min easy','38 min easy','Rest']},{t:'Sharpen',d:['20 min easy','Rest','5K time trial','Rest','20 min easy','25 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','race-pace surges','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+'36-40-beginner':{pg:'Easy: 9:30–10:30/km\nComfortable: 8:00–9:00/km\nRace target: 7:12–8:00/km',weeks:[{t:'Getting Moving',d:['15 min brisk walk','Rest','walk 3/jog 1 ×4','Rest','15 min walk','20 min walk/jog','Rest']},{t:'More Running',d:['walk 2/jog 2 ×5','Rest','20 min easy walk/jog','Rest','20 min walk','25 min walk/jog','Rest']},{t:'Building Time',d:['walk 1/jog 2 ×6','Rest','25 min easy jog/walk','Rest','20 min easy','28 min easy jog','Rest']},{t:'Continuous Jogging',d:['25 min continuous jog','Rest','25 min easy jog','Rest','20 min easy','30 min easy','Rest']},{t:'Adding Distance',d:['25 min easy','Rest','28 min with 2×3 min brisk','Rest','20 min easy','32 min easy','Rest']},{t:'Race Pace Intro',d:['20 min easy','Rest','3×4 min at goal pace','Rest','20 min easy','28 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min easy','Rest','15 min walk','15 min easy','Rest']},{t:'Race Week',d:['15 min walk','Rest','10 min easy','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'36-40-walker':{pg:'Easy: 9:00–10:00/km\nComfortable: 8:00–8:30/km\nRace target: 7:12–8:00/km',weeks:[{t:'Run/Walk Base',d:['run 2/walk 1 ×6','Rest','run 2/walk 1 ×6','Rest','20 min brisk walk','25 min walk/run','Rest']},{t:'Extending Runs',d:['run 2/walk 1 ×7','Rest','run 3/walk 1 ×5','Rest','20 min easy','28 min easy','Rest']},{t:'Fewer Walk Breaks',d:['run 4/walk 1 ×4','Rest','28 min easy jog','Rest','20 min easy','30 min easy','Rest']},{t:'Continuous',d:['25 min continuous','Rest','28 min easy','Rest','20 min easy','32 min easy','Rest']},{t:'Stamina',d:['28 min easy','Rest','30 min + 2×3 min brisk','Rest','20 min easy','34 min easy','Rest']},{t:'Race Prep',d:['25 min easy','Rest','3×4 min at goal pace','Rest','20 min easy','28 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min easy','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'36-40-occasional':{pg:'Easy: 8:30–9:30/km\nComfortable: 7:30–8:00/km\nRace target: 7:12–8:00/km',weeks:[{t:'Base',d:['25 min easy','Rest','25 min easy','Rest','20 min easy','30 min easy','Rest']},{t:'Volume',d:['28 min easy','Rest','28 min easy','Rest','20 min easy','33 min easy','Rest']},{t:'Effort',d:['25 min easy','Rest','10 easy/10 comfortable/10 easy','Rest','20 min easy','35 min easy','Rest']},{t:'Race Pace',d:['25 min easy','Rest','3×5 min at goal pace','Rest','20 min easy','35 min easy','Rest']},{t:'Peak',d:['28 min easy','Rest','33 min strong effort','Rest','20 min easy','38 min easy','Rest']},{t:'Sharpen',d:['20 min easy','Rest','goal-pace practice','Rest','20 min easy','25 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','2×3 min goal pace','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+'40-45-beginner':{pg:'Easy: 11:00–12:00/km\nComfortable: 9:00–10:00/km\nRace target: 8:00–9:00/km — run/walk ok!',weeks:[{t:'Start Moving',d:['15 min brisk walk','Rest','walk 4/jog 1 ×4','Rest','15 min walk','20 min easy walk','Rest']},{t:'More Running',d:['walk 3/jog 2 ×4','Rest','walk 2/jog 2 ×4','Rest','20 min walk','22 min walk/jog','Rest']},{t:'Building Runs',d:['walk 2/jog 3 ×4','Rest','22 min easy jog/walk','Rest','20 min walk','25 min easy','Rest']},{t:'Running More',d:['walk 1/jog 4 ×4','Rest','25 min easy jog','Rest','20 min easy','27 min easy','Rest']},{t:'Consistency',d:['25 min easy jog','Rest','27 min easy','Rest','20 min easy','30 min easy','Rest']},{t:'Stamina',d:['25 min easy','Rest','3×4 min at goal pace','Rest','20 min easy','30 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min easy','Rest','15 min walk','15 min easy','Rest']},{t:'Race Week',d:['15 min walk','Rest','10 min easy','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'40-45-walker':{pg:'Easy: 10:00–11:00/km\nComfortable: 8:30–9:30/km\nRace target: 8:00–9:00/km — run/walk!',weeks:[{t:'Foundation',d:['run 1/walk 2 ×6','Rest','run 2/walk 1 ×5','Rest','20 min brisk walk','22 min walk/run','Rest']},{t:'Building',d:['run 2/walk 1 ×6','Rest','run 3/walk 1 ×5','Rest','20 min walk','25 min easy','Rest']},{t:'Longer Runs',d:['run 3/walk 1 ×5','Rest','27 min easy','Rest','20 min easy','28 min easy','Rest']},{t:'Stamina',d:['27 min easy','Rest','30 min easy','Rest','20 min easy','30 min easy','Rest']},{t:'Goal Pace',d:['25 min easy','Rest','3×4 min at goal pace','Rest','20 min easy','32 min easy','Rest']},{t:'Confidence',d:['25 min easy','Rest','goal-pace intervals','Rest','20 min easy','28 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min easy','Rest','15 min walk','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min easy','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'40-45-occasional':{pg:'Easy: 9:30–10:30/km\nComfortable: 8:30–9:00/km\nRace target: 8:00–9:00/km',weeks:[{t:'Base',d:['25 min easy','Rest','25 min easy','Rest','20 min easy','28 min easy','Rest']},{t:'Volume',d:['28 min easy','Rest','28 min easy','Rest','20 min easy','32 min easy','Rest']},{t:'Effort',d:['25 min easy','Rest','10 easy/10 comfortable/10 easy','Rest','20 min easy','34 min easy','Rest']},{t:'Stamina',d:['28 min easy','Rest','32 min easy','Rest','20 min easy','36 min easy','Rest']},{t:'Confidence',d:['25 min easy','Rest','30 min comfortable','Rest','20 min easy','35 min easy','Rest']},{t:'Practice',d:['25 min easy','Rest','practice race-day plan','Rest','20 min easy','28 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min easy','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+'45plus-beginner':{pg:'Easy: comfortable walk or walk/jog\nComfortable: 10:00–11:00/km\nRace target: finish with a smile!',weeks:[{t:'Just Start',d:['15 min brisk walk','Rest','20 min walk','Rest','15 min walk','20 min walk','Rest']},{t:'Add Short Jogs',d:['walk 5/jog 1 ×3','Rest','walk 4/jog 1 ×4','Rest','20 min walk','22 min walk','Rest']},{t:'More Running',d:['walk 3/jog 2 ×4','Rest','22 min walk/jog','Rest','20 min walk','25 min walk/jog','Rest']},{t:'Building Time',d:['walk 2/jog 2 ×5','Rest','25 min jog/walk','Rest','20 min easy','27 min easy','Rest']},{t:'Feeling Good',d:['25 min easy jog/walk','Rest','27 min easy','Rest','20 min easy','30 min easy','Rest']},{t:'Enjoying It',d:['25 min easy','Rest','2×5 min comfortable','Rest','20 min easy','30 min walk/jog','Rest']},{t:'Taper',d:['20 min easy walk','Rest','20 min easy','Rest','15 min walk','15 min walk','Rest']},{t:'Race Week',d:['15 min walk','Rest','10 min walk','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'45plus-walker':{pg:'Easy: brisk walk\nComfortable: 9:30–10:30/km\nRace target: finish proud!',weeks:[{t:'Walk Base',d:['20 min brisk walk','Rest','22 min brisk walk','Rest','20 min walk','25 min walk','Rest']},{t:'Adding Jogs',d:['walk 4/jog 1 ×4','Rest','22 min walk/jog','Rest','20 min walk','25 min walk/jog','Rest']},{t:'Run More',d:['walk 3/jog 2 ×5','Rest','25 min jog/walk','Rest','20 min easy','28 min easy','Rest']},{t:'Building',d:['27 min easy jog/walk','Rest','28 min easy','Rest','20 min easy','30 min easy','Rest']},{t:'Stamina',d:['28 min easy','Rest','30 min with comfortable sections','Rest','20 min easy','32 min easy','Rest']},{t:'Race Readiness',d:['25 min easy','Rest','practice at race pace','Rest','20 min easy','28 min easy','Rest']},{t:'Taper',d:['20 min walk','Rest','20 min easy','Rest','15 min walk','15 min walk/jog','Rest']},{t:'Race Week',d:['15 min walk','Rest','10 min easy + short jog','Rest','Rest','10 min walk','Race Day — May 27!']}]},
+'45plus-occasional':{pg:'Easy: 10:00–11:00/km\nComfortable: 9:00–10:00/km\nRace target: finish strong and enjoy it!',weeks:[{t:'Ease In',d:['25 min easy','Rest','25 min easy','Rest','20 min easy','28 min easy','Rest']},{t:'Volume',d:['28 min easy','Rest','28 min easy','Rest','20 min easy','32 min easy','Rest']},{t:'Effort',d:['25 min easy','Rest','10 easy/10 comfortable/10 easy','Rest','20 min easy','34 min easy','Rest']},{t:'Stamina',d:['28 min easy','Rest','32 min easy','Rest','20 min easy','36 min easy','Rest']},{t:'Confidence',d:['25 min easy','Rest','30 min comfortable','Rest','20 min easy','35 min easy','Rest']},{t:'Practice',d:['25 min easy','Rest','practice walk/run plan','Rest','20 min easy','28 min easy','Rest']},{t:'Taper',d:['20 min easy','Rest','20 min easy','Rest','15 min easy','15 min easy','Rest']},{t:'Race Week',d:['15 min easy','Rest','10 min + strides','Rest','Rest','10 min easy','Race Day — May 27!']}]},
+};
+
+function getPlan(g,f){
+  const k=g+'-'+f;if(PLANS[k])return PLANS[k];
+  for(const fl of['beginner','walker','occasional','regular']){if(PLANS[g+'-'+fl])return PLANS[g+'-'+fl];}
+  return null;
+}
+
+function getStartDate(weeksLeft){
+  const s=new Date(RACE);s.setDate(s.getDate()-(weeksLeft*7));
+  const dow=s.getDay();s.setDate(s.getDate()+(dow===0?1:dow===1?0:-(dow-1)));
+  s.setHours(0,0,0,0);return s;
+}
+
+function renderChips(){
+  const el=document.getElementById('chips');el.innerHTML='';
+  runners.forEach((r,i)=>{
+    const c=document.createElement('div');c.className='chip'+(i===activeIdx?' on':'');
+    c.innerHTML=`<div class="chip-av">${initials(r.name)}</div>${r.name}${r.plan?'<div class="chip-dot"></div>':''}<button class="chip-x" onclick="removeRunner(event,${i})">×</button>`;
+    c.addEventListener('click',()=>selectRunner(i));el.appendChild(c);
+  });
+}
+
+function addRunner(){
+  const inp=document.getElementById('name-in');const name=inp.value.trim();
+  if(!name||runners.some(r=>r.name.toLowerCase()===name.toLowerCase())){inp.value='';return;}
+  runners.push({name,goal:'',fitness:'',current:'',injuries:'',plan:null,log:{}});
+  inp.value='';renderChips();selectRunner(runners.length-1);
+}
+document.getElementById('name-in').addEventListener('keydown',e=>{if(e.key==='Enter')addRunner();});
+
+function removeRunner(e,i){
+  e.stopPropagation();runners.splice(i,1);
+  if(activeIdx>=runners.length)activeIdx=runners.length-1;
+  renderChips();
+  if(runners.length)selectRunner(activeIdx??0);
+  else{document.getElementById('goal-wrap').classList.add('hidden');document.getElementById('plan-wrap').classList.add('hidden');}
+}
+
+function selectRunner(i){
+  activeIdx=i;const r=runners[i];renderChips();
+  document.getElementById('goal-wrap').classList.remove('hidden');
+  document.getElementById('goal-head').textContent=r.name+"'s goal";
+  document.getElementById('sel-goal').value=r.goal||'';
+  document.getElementById('sel-fit').value=r.fitness||'';
+  document.getElementById('inp-cur').value=r.current||'';
+  document.getElementById('inp-inj').value=r.injuries||'';
+  if(r.plan)showPlan(i);else document.getElementById('plan-wrap').classList.add('hidden');
+}
+
+function renderPlanTabs(){
+  const tabs=document.getElementById('ptabs');tabs.innerHTML='';
+  runners.filter(r=>r.plan).forEach(r=>{
+    const i=runners.indexOf(r);const b=document.createElement('button');
+    b.className='ptab'+(i===activeIdx?' on':'');b.textContent=r.name;
+    b.onclick=()=>{activeIdx=i;renderChips();showPlan(i);};tabs.appendChild(b);
+  });
+}
+
+function buildPlan(){
+  if(activeIdx===null)return;
+  const r=runners[activeIdx];
+  r.goal=document.getElementById('sel-goal').value;
+  r.fitness=document.getElementById('sel-fit').value;
+  r.current=document.getElementById('inp-cur').value;
+  r.injuries=document.getElementById('inp-inj').value;
+  if(!r.goal||!r.fitness){alert('Please choose a goal time and fitness level.');return;}
+  document.getElementById('gen-btn').disabled=true;
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('load-msg').textContent='Building '+r.name+"'s plan…";
+  setTimeout(()=>{
+    const plan=getPlan(r.goal,r.fitness);
+    if(!plan){alert('No plan for that combination — try a nearby option.');document.getElementById('gen-btn').disabled=false;document.getElementById('loading').classList.remove('show');return;}
+    r.plan=plan;r.log={};renderChips();
+    document.getElementById('gen-btn').disabled=false;document.getElementById('loading').classList.remove('show');
+    showPlan(activeIdx);
+  },500);
+}
+
+function showPlan(i){
+  const r=runners[i];if(!r.plan)return;const p=r.plan;
+  document.getElementById('plan-wrap').classList.remove('hidden');
+  document.getElementById('plan-name').textContent=r.name+"'s Training Plan";
+  document.getElementById('plan-meta').innerHTML=`<span class="pill pb">${GL[r.goal]||r.goal}</span><span class="pill pg">Race: May 27</span>`;
+  const dL=Math.max(7,Math.floor((RACE-new Date())/86400000));
+  const wL=Math.min(8,Math.max(2,Math.round(dL/7)));
+  const start=getStartDate(wL);
+  let html=`<div class="pace-box"><strong>Pace Guide</strong><br>${p.pg.replace(/\n/g,'<br>')}</div><div class="weeks">`;
+  p.weeks.slice(0,wL).forEach((wk,wi)=>{
+    const ws=addD(start,wi*7),we=addD(ws,6);
+    const isCur=TODAY>=ws&&TODAY<=we;
+    const wid='wk'+i+'_'+wi;
+    html+=`<div class="week${isCur?' wk-current':''}">
+      <div class="week-hd" onclick="toggleWeek('${wid}')">
+        <div class="week-hd-left">
+          <span class="week-num">Week ${wi+1}</span>
+          <span class="week-theme">${wk.t}</span>
+          <span class="week-dates">${fmt(ws)} – ${fmt(we)}</span>
+          ${isCur?'<span class="wk-badge">This week</span>':''}
+        </div>
+        <span class="wtog${isCur?' open':''}" id="tog${wid}">${isCur?'−':'+'}</span>
+      </div>
+      <div class="week-body${isCur?' open':''}" id="${wid}">`;
+    wk.d.forEach((day,di)=>{
+      const dd=addD(ws,di);const isToday=dd.getTime()===TODAY.getTime();
+      const isRace=day.includes('Race Day');const isRest=day.toLowerCase()==='rest';
+      const isKey=day.toLowerCase().includes('tempo')||day.toLowerCase().includes('interval')||day.toLowerCase().includes('time trial');
+      const cls=isRace||isKey?'day-key':isRest?'day-rest':'day-run';
+      html+=`<div class="day-row${isToday?' today-row':''}">
+        <div class="day-left"><div class="day-name">${DS[di]}</div><div class="day-date-lbl">${fmt(dd)}</div></div>
+        <div class="${cls}">${day}${isToday?'<span class="today-badge">Today</span>':''}</div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('plan-body').innerHTML=html;
+  renderPlanTabs();
+}
+
+function toggleWeek(id){
+  const b=document.getElementById(id);const t=document.getElementById('tog'+id);
+  const open=b.classList.toggle('open');t.textContent=open?'−':'+';t.classList.toggle('open',open);
+}
+
+function renderTracker(){
+  const wp=runners.filter(r=>r.plan);
+  if(!wp.length){document.getElementById('tracker-no-plan').classList.remove('hidden');document.getElementById('tracker-content').classList.add('hidden');return;}
+  document.getElementById('tracker-no-plan').classList.add('hidden');document.getElementById('tracker-content').classList.remove('hidden');
+  if(trackerIdx===null||!runners[trackerIdx]?.plan)trackerIdx=runners.findIndex(r=>r.plan);
+  const tabs=document.getElementById('tr-tabs');tabs.innerHTML='';
+  wp.forEach(r=>{
+    const i=runners.indexOf(r);const b=document.createElement('button');
+    b.className='ptab'+(i===trackerIdx?' on':'');b.textContent=r.name;
+    b.onclick=()=>{trackerIdx=i;selectedCell=null;renderTracker();};tabs.appendChild(b);
+  });
+  const r=runners[trackerIdx];
+  document.getElementById('tr-name').textContent=r.name+"'s Tracker";
+  document.getElementById('tr-sub').textContent=(GL[r.goal]||r.goal)+' · Race: May 27, 2026';
+  const dL=Math.max(7,Math.floor((RACE-new Date())/86400000));
+  const wL=Math.min(8,Math.max(2,Math.round(dL/7)));
+  const start=getStartDate(wL);
+  let totalRuns=0,done=0,streak=0;
+  r.plan.weeks.slice(0,wL).forEach((wk,wi)=>{
+    wk.d.forEach((day,di)=>{
+      const isRest=day.toLowerCase()==='rest';const isRace=day.includes('Race Day');
+      if(!isRest&&!isRace){totalRuns++;if(r.log[wi+'_'+di]==='done')done++;}
+    });
+  });
+  let sc=0;
+  outer:for(let wi=0;wi<wL;wi++){for(let di=0;di<7;di++){
+    const dd=addD(start,wi*7+di);if(dd>TODAY)break outer;
+    const day=r.plan.weeks[wi].d[di];const isRest=day.toLowerCase()==='rest';
+    if(isRest)continue;const k=wi+'_'+di;
+    if(r.log[k]==='done')sc++;else if(r.log[k]==='skip')sc=0;
+  }}
+  const pct=totalRuns>0?Math.round((done/totalRuns)*100):0;
+  document.getElementById('st-done').textContent=done;
+  document.getElementById('st-streak').textContent=sc;
+  document.getElementById('st-total').textContent=totalRuns;
+  document.getElementById('st-pct').textContent=pct+'%';
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  const selEl=document.getElementById('sel-info');
+  if(selectedCell){
+    const {wi,di}=selectedCell;const day=r.plan.weeks[wi].d[di];
+    const dd=addD(start,wi*7+di);selEl.classList.add('show');
+    document.getElementById('sel-day').textContent=DS[di]+', '+fmt(dd)+' — Week '+(wi+1);
+    document.getElementById('sel-wk').textContent=day;
+  } else selEl.classList.remove('show');
+  const container=document.getElementById('tracker-weeks');container.innerHTML='';
+  r.plan.weeks.slice(0,wL).forEach((wk,wi)=>{
+    const ws=addD(start,wi*7),we=addD(ws,6);
+    const isCur=TODAY>=ws&&TODAY<=we;
+    const div=document.createElement('div');div.className='tr-week';
+    div.innerHTML=`<div class="tw-hdr"><div class="tw-title${isCur?' cur':''}">Week ${wi+1} — ${wk.t}</div><div class="tw-dates">${fmt(ws)} – ${fmt(we)}${isCur?' · <strong style="color:var(--green)">This week</strong>':''}</div></div>`;
+    const grid=document.createElement('div');grid.className='day-cards';
+    wk.d.forEach((day,di)=>{
+      const k=wi+'_'+di;const dd=addD(ws,di);
+      const isToday=dd.getTime()===TODAY.getTime();const isFuture=dd>TODAY;
+      const isRest=day.toLowerCase()==='rest';const isRace=day.includes('Race Day');
+      const status=r.log[k]||'';
+      const isSel=selectedCell&&selectedCell.wi===wi&&selectedCell.di===di;
+      const dc=document.createElement('div');
+      dc.className='dc'+(isRest||isRace?' rest-day':'')+(status==='done'?' done':'')+(status==='skip'?' skipped':'')+(isToday?' today-card':'')+(isSel?' selected-card':'');
+      const icon=isRace?'🏁':isRest?'😴':status==='done'?'✅':status==='skip'?'❌':isFuture?'⏳':'🏃';
+      const short=day.length>16?day.slice(0,16)+'…':day;
+      dc.innerHTML=`<div class="dc-day">${DS[di]}</div><div class="dc-date">${fmt(dd)}</div><div class="dc-icon">${icon}</div><div class="dc-label">${short}</div>`;
+      if(!isRest&&!isRace)dc.addEventListener('click',()=>{selectedCell={wi,di};renderTracker();setTimeout(()=>document.getElementById('sel-info').scrollIntoView({behavior:'smooth',block:'nearest'}),50);});
+      grid.appendChild(dc);
+    });
+    div.appendChild(grid);container.appendChild(div);
+  });
+}
+
+function markDay(action){
+  if(!selectedCell||trackerIdx===null)return;
+  const {wi,di}=selectedCell;const k=wi+'_'+di;const r=runners[trackerIdx];
+  if(action==='done')r.log[k]='done';else if(action==='skip')r.log[k]='skip';else delete r.log[k];
+  renderTracker();renderChips();
+}
+</script>
+</body>
+</html>
